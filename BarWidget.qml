@@ -12,8 +12,8 @@ BarWidget {
   property string uploadText: "--"
 
   readonly property real configuredWidth: {
-    var value = Number(setting("width", 68))
-    return isFinite(value) && value > 0 ? Math.max(48, Math.min(180, value)) : 68
+    var value = Number(setting("width", 40))
+    return isFinite(value) && value > 0 ? Math.max(28, Math.min(120, value)) : 40
   }
   readonly property real rateFontSize: Math.max(8, Style.font.caption)
   readonly property string throughputScript: localPath(Qt.resolvedUrl("scripts/network-throughput"))
@@ -114,8 +114,8 @@ BarWidget {
 
         Text {
           anchors.fill: parent
-          anchors.leftMargin: Style.spaceReal(4)
-          anchors.rightMargin: Style.spaceReal(4)
+          anchors.leftMargin: Style.spaceReal(2)
+          anchors.rightMargin: Style.spaceReal(2)
           text: root.uploadText
           color: button.foreground
           font.family: button.fontFamily
@@ -133,8 +133,8 @@ BarWidget {
 
         Text {
           anchors.fill: parent
-          anchors.leftMargin: Style.spaceReal(4)
-          anchors.rightMargin: Style.spaceReal(4)
+          anchors.leftMargin: Style.spaceReal(2)
+          anchors.rightMargin: Style.spaceReal(2)
           text: root.downloadText
           color: button.foreground
           font.family: button.fontFamily
