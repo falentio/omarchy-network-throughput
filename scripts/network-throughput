@@ -61,13 +61,13 @@ awk -v rx="$rx_delta" -v tx="$tx_delta" -v elapsed="$elapsed_ns" '
   }
 
   function human(bytes) {
-    if (bytes < 1024) return sprintf("%d B/s", bytes)
-    if (bytes < 1048576) return sprintf(bytes < 10240 ? "%.1f KB/s" : "%.0f KB/s", bytes / 1024)
-    if (bytes < 1073741824) return sprintf(bytes < 10485760 ? "%.1f MB/s" : "%.0f MB/s", bytes / 1048576)
-    return sprintf("%.1f GB/s", bytes / 1073741824)
+    if (bytes < 1024) return sprintf("%dB", int(bytes))
+    if (bytes < 1048576) return sprintf("%dK", int(bytes / 1024))
+    if (bytes < 1073741824) return sprintf("%dM", int(bytes / 1048576))
+    return sprintf("%dT", int(bytes / 1073741824))
   }
 
   BEGIN {
-    printf "↓ %s  ↑ %s\n", human(rate(rx)), human(rate(tx))
+    printf "%s\t%s\n", human(rate(rx)), human(rate(tx))
   }
 '

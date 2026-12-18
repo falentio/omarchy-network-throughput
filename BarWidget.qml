@@ -36,9 +36,9 @@ BarWidget {
   }
 
   function updateRates(raw) {
-    var match = String(raw || "").trim().match(/^↓\s+(.+?)\s+↑\s+(.+)$/)
-    downloadText = match ? match[1] : "--"
-    uploadText = match ? match[2] : "--"
+    var fields = String(raw || "").trim().split(/\s+/)
+    downloadText = fields.length === 2 ? fields[0] : "--"
+    uploadText = fields.length === 2 ? fields[1] : "--"
   }
 
   function open() {
@@ -113,22 +113,9 @@ BarWidget {
         height: rates.height / 2
 
         Text {
-          id: uploadArrow
-          anchors.left: parent.left
-          anchors.verticalCenter: parent.verticalCenter
-          width: Style.spaceReal(10)
-          text: "↑"
-          color: button.foreground
-          font.family: button.fontFamily
-          font.pixelSize: root.rateFontSize
-          horizontalAlignment: Text.AlignHCenter
-          renderType: Text.NativeRendering
-        }
-
-        Text {
-          anchors.left: uploadArrow.right
-          anchors.right: parent.right
-          anchors.verticalCenter: parent.verticalCenter
+          anchors.fill: parent
+          anchors.leftMargin: Style.spaceReal(4)
+          anchors.rightMargin: Style.spaceReal(4)
           text: root.uploadText
           color: button.foreground
           font.family: button.fontFamily
@@ -145,22 +132,9 @@ BarWidget {
         height: rates.height / 2
 
         Text {
-          id: downloadArrow
-          anchors.left: parent.left
-          anchors.verticalCenter: parent.verticalCenter
-          width: Style.spaceReal(10)
-          text: "↓"
-          color: button.foreground
-          font.family: button.fontFamily
-          font.pixelSize: root.rateFontSize
-          horizontalAlignment: Text.AlignHCenter
-          renderType: Text.NativeRendering
-        }
-
-        Text {
-          anchors.left: downloadArrow.right
-          anchors.right: parent.right
-          anchors.verticalCenter: parent.verticalCenter
+          anchors.fill: parent
+          anchors.leftMargin: Style.spaceReal(4)
+          anchors.rightMargin: Style.spaceReal(4)
           text: root.downloadText
           color: button.foreground
           font.family: button.fontFamily
