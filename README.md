@@ -6,7 +6,7 @@ A compact Omarchy Quattro bar widget that stacks upload above download and opens
 
 ## Features
 
-- Interface-wide upload and download rates in a narrow two-line bar slot
+- Interface-wide upload and download rates in a narrow two-line bar slot, as a four-digit code
 - Stable recent-process roster that keeps idle apps visible at `0 B/s`
 - Per-process TCP throughput without root privileges
 - An **Other traffic** row for UDP/HTTP3, proxy/TUN, system-owned, short-lived, and protocol-overhead traffic
@@ -38,6 +38,16 @@ Set the number of recent process rows (default `5`, range `1–10`):
 ```sh
 omarchy bar set dev.egoist.network-throughput processCount 5
 ```
+
+## Reading the bar
+
+Each line is a four-digit code: the first three digits are the mantissa and the last digit, drawn in a dimmer color, is the power of ten.
+
+```text
+speed = mantissa * 10 ** (exponent + 3)
+```
+
+So `1230` is 123 KB/s, `1321` is 1.32 MB/s, and `0050` is 5 KB/s. Values read in units of 10^(exponent+3) bytes per second, so the code never runs out of room and keeps three significant digits at every scale.
 
 ## How attribution works
 

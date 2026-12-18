@@ -60,14 +60,20 @@ awk -v rx="$rx_delta" -v tx="$tx_delta" -v elapsed="$elapsed_ns" '
     return bytes * 1000000000 / elapsed
   }
 
-  function human(bytes) {
-    if (bytes < 1024) return sprintf("%dB", int(bytes))
-    if (bytes < 1048576) return sprintf("%dK", int(bytes / 1024))
-    if (bytes < 1073741824) return sprintf("%dM", int(bytes / 1048576))
-    return sprintf("%dT", int(bytes / 1073741824))
+  function code(v) {
+    if (v < 0) v = 0
+    n = 0
+    scale = 1000
+    while (n < 9 && v / scale >= 1000) {
+      scale *= 10
+      n++
+    }
+    m = int(v / scale)
+    if (m > 999) m = 999
+    return sprintf("%03d%d", m, n)
   }
 
   BEGIN {
-    printf "%s\t%s\n", human(rate(rx)), human(rate(tx))
+    printf "%s\t%s\n", code(rate(rx)), code(rate(tx))
   }
 '

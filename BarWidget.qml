@@ -37,8 +37,8 @@ BarWidget {
 
   function updateRates(raw) {
     var fields = String(raw || "").trim().split(/\s+/)
-    downloadText = fields.length === 2 ? fields[0] : "--"
-    uploadText = fields.length === 2 ? fields[1] : "--"
+    downloadText = fields.length === 2 ? fields[0] : ""
+    uploadText = fields.length === 2 ? fields[1] : ""
   }
 
   function open() {
@@ -108,42 +108,55 @@ BarWidget {
       anchors.topMargin: Style.spaceReal(1)
       anchors.bottomMargin: Style.spaceReal(1)
 
-      Item {
+      RateLine {
         width: rates.width
         height: rates.height / 2
-
-        Text {
-          anchors.fill: parent
-          anchors.leftMargin: Style.spaceReal(2)
-          anchors.rightMargin: Style.spaceReal(2)
-          text: root.uploadText
-          color: button.foreground
-          font.family: button.fontFamily
-          font.pixelSize: root.rateFontSize
-          minimumPixelSize: 8
-          fontSizeMode: Text.HorizontalFit
-          horizontalAlignment: Text.AlignRight
-          renderType: Text.NativeRendering
-        }
+        code: root.uploadText
       }
 
-      Item {
+      RateLine {
         width: rates.width
         height: rates.height / 2
+        code: root.downloadText
+      }
+    }
+  }
 
-        Text {
-          anchors.fill: parent
-          anchors.leftMargin: Style.spaceReal(2)
-          anchors.rightMargin: Style.spaceReal(2)
-          text: root.downloadText
-          color: button.foreground
-          font.family: button.fontFamily
-          font.pixelSize: root.rateFontSize
-          minimumPixelSize: 8
-          fontSizeMode: Text.HorizontalFit
-          horizontalAlignment: Text.AlignRight
-          renderType: Text.NativeRendering
-        }
+  component RateLine: Item {
+    id: line
+
+    property string code: ""
+    readonly property string mantissa: code.substring(0, 3)
+    readonly property string exponent: code.length === 4 ? code.substring(3, 4) : ""
+
+    Row {
+      anchors.right: parent.right
+      anchors.rightMargin: Style.spaceReal(2)
+      anchors.verticalCenter: parent.verticalCenter
+      spacing: 0
+
+      Text {
+        anchors.verticalCenter: parent.verticalCenter
+        text: line.mantissa
+        visible: line.mantissa !== ""
+        color: button.foreground
+        font.family: button.fontFamily
+        font.pixelSize: root.rateFontSize
+        minimumPixelSize: 8
+        fontSizeMode: Text.HorizontalFit
+        renderType: Text.NativeRendering
+      }
+
+      Text {
+        anchors.verticalCenter: parent.verticalCenter
+        text: line.exponent
+        visible: line.exponent !== ""
+        color: Qt.rgba(button.foreground.r, button.foreground.g, button.foreground.b, 0.5)
+        font.family: button.fontFamily
+        font.pixelSize: root.rateFontSize
+        minimumPixelSize: 8
+        fontSizeMode: Text.HorizontalFit
+        renderType: Text.NativeRendering
       }
     }
   }
