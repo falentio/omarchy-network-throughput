@@ -27,10 +27,10 @@ omarchy bar move dev.egoist.network-throughput --section right
 
 ## Configure
 
-Set the fixed horizontal widget width (default `40`):
+Set the fixed horizontal widget width (default `32`):
 
 ```sh
-omarchy bar set dev.egoist.network-throughput width 40
+omarchy bar set dev.egoist.network-throughput width 32
 ```
 
 Set the number of recent process rows (default `5`, range `1–10`):
