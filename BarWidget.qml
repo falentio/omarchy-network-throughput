@@ -151,7 +151,7 @@ BarWidget {
         anchors.verticalCenter: parent.verticalCenter
         text: line.exponent
         visible: line.exponent !== ""
-        color: Qt.rgba(button.foreground.r, button.foreground.g, button.foreground.b, 0.5)
+        color: root.bar ? root.bar.urgent : Color.muted
         font.family: button.fontFamily
         font.pixelSize: root.rateFontSize
         minimumPixelSize: 8
